@@ -35,6 +35,9 @@ cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
                 "-I$out_pfx_inc" "-I$src_pfx_inc" \
                 "-I$out_pfx_inc_unq" "-I$src_pfx_inc_unq"
 
+if ($cxx.target.class == 'windows')
+  cxx.poptions += -DNOMINMAX -DWIN32_LEAN_AND_MEAN
+
 if ($cxx.target.system == 'mingw32')
   cxx.loptions += -Wl,--export-all-symbols
 

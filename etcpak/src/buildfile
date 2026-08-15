@@ -18,4 +18,4 @@ if ($cxx.target.class != 'windows')
   cxx.libs += -lm
 
 if ($cxx.target.class == 'windows')
-  cxx.poptions += -D_CRT_SECURE_NO_WARNINGS
+  cxx.poptions += -DNOMINMAX -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_WARNINGS
