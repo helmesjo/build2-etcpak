@@ -14,20 +14,33 @@ lib{etcpak}: libul{etcpak}: $pub/{$pub_hdrs}
 
 # Private headers and sources as well as dependencies.
 #
-libul{etcpak}: {hxx ixx txx cxx}{**} $impl_libs $intf_libs
+libul{etcpak}: {hxx h ixx txx cxx c}{**} $impl_libs $intf_libs
 
 libs{etcpak}: def{etcpak}: include = ($cxx.target.system == 'win32-msvc')
 def{etcpak}: libul{etcpak}
 
 # Build options.
 #
-out_pfx_inc = [dir_path] $out_root/include/
-src_pfx_inc = [dir_path] $src_root/include/
-out_pfx_src = [dir_path] $out_root/src/
-src_pfx_src = [dir_path] $src_root/src/
+out_pfx_inc     = [dir_path] $out_root/include/
+src_pfx_inc     = [dir_path] $src_root/include/
+out_pfx_src     = [dir_path] $out_root/src/
+src_pfx_src     = [dir_path] $src_root/src/
+out_pfx_inc_unq = [dir_path] $out_root/include/etcpak/
+src_pfx_inc_unq = [dir_path] $src_root/include/etcpak/
 
+# _unq lets this package's own TUs keep #include "ProcessRGB.hpp".
+# Do not export those paths. Consumers use <etcpak/ProcessRGB.hpp>.
+#
 cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
-                "-I$out_pfx_inc" "-I$src_pfx_inc"
+                "-I$out_pfx_inc" "-I$src_pfx_inc" \
+                "-I$out_pfx_inc_unq" "-I$src_pfx_inc_unq"
+
+
+if ($cxx.target.class != 'windows')
+  lib{etcpak}: cxx.libs += -lm
+
+if ($cxx.target.class == 'windows')
+  cxx.poptions += -DNOMINMAX -DWIN32_LEAN_AND_MEAN
 
 if ($cxx.target.system == 'mingw32')
   cxx.loptions += -Wl,--export-all-symbols
@@ -51,4 +64,4 @@ else
 
 # Don't install private headers.
 #
-{hxx ixx txx}{*}: install = false
+{hxx h ixx txx}{*}: install = false
