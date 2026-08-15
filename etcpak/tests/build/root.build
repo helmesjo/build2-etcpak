@@ -1,0 +1,8 @@
+using cxx
+
+import t = etcpak%exe{etcpak}
+testscript{*}: test = $t
+
+# The test target for cross-testing (running tests under Wine, etc).
+#
+test.target = $cxx.target

@@ -1,0 +1,10 @@
+: usage
+:
+$* >- 2>- != 0
+
+: compress-etc2
+:
+{
+  $* -c etc2_rgb $src_base/test.png out.pvr &out.pvr
+  $* -v out.pvr out.png &out.png
+}

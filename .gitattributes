@@ -16,4 +16,4 @@
 
 # Use `binary` to make sure certain files are never auto-detected as text.
 #
-#*.png binary
+*.png binary
