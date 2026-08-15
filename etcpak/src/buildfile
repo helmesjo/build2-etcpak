@@ -1,9 +1,29 @@
-libs =
-#import libs += libhello%lib{hello}
+import libs = libetcpak%lib{etcpak} \
+              libpng%lib{png}
 
-exe{etcpak}: {hxx ixx txx cxx}{**} $libs testscript
+if($cxx.target.system == 'win32-msvc')
+  import libs += libgetopt_port%lib{getopt_port}
+
+exe{etcpak}: {hxx h cxx c}{**} $libs
+
+# No-op Tracy header in out/ until libtracy is packaged. Not committed.
+#
+tracy/hxx{Tracy}:
+{{
+  echo $'#pragma once\n#define TracyNoop' >$path($>)
+}}
+exe{etcpak}: tracy/hxx{Tracy}
 
 out_pfx = [dir_path] $out_root/src/
 src_pfx = [dir_path] $src_root/src/
 
 cxx.poptions =+ "-I$out_pfx" "-I$src_pfx"
+
+if ($cxx.target.system != 'win32-msvc')
+  cxx.libs += -pthread
+
+if ($cxx.target.class != 'windows')
+  cxx.libs += -lm
+
+if ($cxx.target.class == 'windows')
+  cxx.poptions += -D_CRT_SECURE_NO_WARNINGS
