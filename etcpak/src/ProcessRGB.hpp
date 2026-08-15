@@ -1,1 +1,1 @@
-../../upstream/ProcessRGB.hpp
+../../libetcpak/include/etcpak/ProcessRGB.hpp

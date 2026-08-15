@@ -14,7 +14,7 @@ lib{etcpak}: libul{etcpak}: $pub/{$pub_hdrs}
 
 # Private headers and sources as well as dependencies.
 #
-libul{etcpak}: {hxx h ixx txx cxx c}{**} $impl_libs $intf_libs
+libul{etcpak}: {hxx ixx txx cxx}{**} $impl_libs $intf_libs
 
 libs{etcpak}: def{etcpak}: include = ($cxx.target.system == 'win32-msvc')
 def{etcpak}: libul{etcpak}
@@ -35,13 +35,6 @@ cxx.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
                 "-I$out_pfx_inc" "-I$src_pfx_inc" \
                 "-I$out_pfx_inc_unq" "-I$src_pfx_inc_unq"
 
-
-if ($cxx.target.class != 'windows')
-  lib{etcpak}: cxx.libs += -lm
-
-if ($cxx.target.class == 'windows')
-  cxx.poptions += -DNOMINMAX -DWIN32_LEAN_AND_MEAN
-
 if ($cxx.target.system == 'mingw32')
   cxx.loptions += -Wl,--export-all-symbols
 
@@ -52,6 +45,9 @@ lib{etcpak}:
   cxx.export.poptions = "-I$out_pfx_inc" "-I$src_pfx_inc"
   cxx.export.libs = $intf_libs
 }
+
+if ($cxx.target.class != 'windows')
+  lib{etcpak}: cxx.libs += -lm
 
 # For pre-releases use the complete version to make sure they cannot
 # be used in place of another pre-release or the final version. See
@@ -64,4 +60,4 @@ else
 
 # Don't install private headers.
 #
-{hxx h ixx txx}{*}: install = false
+{hxx ixx txx}{*}: install = false
