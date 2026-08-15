@@ -6,14 +6,6 @@ if($cxx.target.system == 'win32-msvc')
 
 exe{etcpak}: {hxx h cxx c}{**} $libs
 
-# No-op Tracy header in out/ until libtracy is packaged. Not committed.
-#
-tracy/hxx{Tracy}:
-{{
-  echo $'#pragma once\n#define TracyNoop' >$path($>)
-}}
-exe{etcpak}: tracy/hxx{Tracy}
-
 out_pfx = [dir_path] $out_root/src/
 src_pfx = [dir_path] $src_root/src/
 

@@ -1,0 +1,26 @@
+--- Application.cpp.orig	2026-08-15 20:44:56
++++ Application.cpp	2026-08-16 01:39:00
+@@ -2,10 +2,12 @@
+ #include <math.h>
+ #include <memory>
+ #include <string.h>
++#ifdef TRACY_ENABLE
+ #include <tracy/Tracy.hpp>
++#endif
+ 
+ #ifdef _MSC_VER
+-#  include "getopt/getopt.h"
++#  include <getopt_port/getopt.h>
+ #else
+ #  include <unistd.h>
+ #  include <getopt.h>
+@@ -51,7 +53,9 @@
+ 
+ int main( int argc, char** argv )
+ {
++#ifdef TRACY_ENABLE
+     TracyNoop;
++#endif
+ 
+     DebugLog::AddCallback( &DebugCallback );
+ 
