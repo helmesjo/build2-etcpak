@@ -1,0 +1,21 @@
+--- etcpak/src/System.cpp.orig	2026-08-15 20:44:56
++++ etcpak/src/System.cpp	2026-08-15 23:31:49
+@@ -1,6 +1,9 @@
+ #include <algorithm>
+ #ifdef _WIN32
+ #  include <windows.h>
++#  ifndef _MSC_VER
++#    include <pthread.h>
++#  endif
+ #else
+ #  include <pthread.h>
+ #  include <unistd.h>
+@@ -35,7 +38,7 @@
+ 
+ void System::SetThreadName( std::thread& thread, const char* name )
+ {
+-#ifdef _WIN32
++#ifdef _MSC_VER
+     const DWORD MS_VC_EXCEPTION=0x406D1388;
+ 
+ #  pragma pack( push, 8 )
