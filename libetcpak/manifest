@@ -2,14 +2,14 @@
 name: libetcpak
 version: 2.1.0-a.0.z
 language: c++
-project: build2-etcpak
-summary: Etcpak 2
-license: BSD-3-Clause ; BSD 3-Clause "New" or "Revised" License.
+project: etcpak
+summary: ETC and BC texture codec C++ library
+license: BSD-3-Clause, MIT ; The bundled bc7enc and bcdec sources are MIT or Unlicense.
 description-file: README.md
 package-description-file: PACKAGE-README.md
-url: https://example.org/upstream
-email: upstream@example.org
-package-url: https://github.com/build2-packaging/build2-etcpak
+url: https://github.com/wolfpld/etcpak
+email: wolf@nereid.pl
+package-url: https://github.com/build2-packaging/etcpak
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
