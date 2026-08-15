@@ -1,0 +1,1 @@
+../../libetcpak/include/etcpak/TextureHeader.hpp
