@@ -13,3 +13,6 @@ package-url: https://github.com/build2-packaging/build2-etcpak
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+depends: libetcpak == $
+depends: libpng ^1.6.58
+depends: libgetopt_port ^0.0.1 ? ($cxx.target.system == 'win32-msvc')
