@@ -1,0 +1,10 @@
+--- ProcessRGB.hpp.orig	2026-08-15 20:44:56
++++ ProcessRGB.hpp	2026-08-15 21:01:54
+@@ -1,6 +1,7 @@
+ #ifndef __PROCESSRGB_HPP__
+ #define __PROCESSRGB_HPP__
+ 
++#include <stddef.h>
+ #include <stdint.h>
+ 
+ void CompressEtc1Rgb( const uint32_t* src, uint64_t* dst, uint32_t blocks, size_t width );
