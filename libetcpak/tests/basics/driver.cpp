@@ -1,34 +1,29 @@
-#include <sstream>
-#include <stdexcept>
+#include <etcpak/ProcessRGB.hpp>
+#include <etcpak/ProcessDxtc.hpp>
+#include <etcpak/Decode.hpp>
 
-#include <etcpak/etcpak.hpp>
+#include <stdint.h>
 
 #undef NDEBUG
 #include <cassert>
 
 int main ()
 {
-  using namespace std;
-  using namespace etcpak;
-
-  // Basics.
+  // One 4x4 RGBA block. Calling non-inline entry points checks the public
+  // header install path and that symbols are exported from lib{etcpak}.
   //
-  {
-    ostringstream o;
-    say_hello (o, "World");
-    assert (o.str () == "Hello, World!\n");
-  }
+  uint32_t src[16];
+  for (uint32_t i = 0; i < 16; ++i)
+    src[i] = 0xff000000u | (i * 0x10101u);
 
-  // Empty name.
-  //
-  try
-  {
-    ostringstream o;
-    say_hello (o, "");
-    assert (false);
-  }
-  catch (const invalid_argument& e)
-  {
-    assert (e.what () == string ("empty name"));
-  }
+  uint64_t etc = 0;
+  CompressEtc2Rgb (src, &etc, 1, 4, true);
+  assert (etc != 0);
+
+  uint64_t bc1 = 0;
+  CompressBc1 (src, &bc1, 1, 4);
+  assert (bc1 != 0);
+
+  uint32_t out[16];
+  DecodeBc1 (&bc1, out, 4, 4);
 }
