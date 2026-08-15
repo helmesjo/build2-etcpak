@@ -1,9 +1,8 @@
-# etcpak - 2
+# etcpak - ETC and BC texture compression utility
 
-This is a `build2` package for the [`<UPSTREAM-NAME>`](https://<UPSTREAM-URL>)
-executable. It is a <SUMMARY-OF-FUNCTIONALITY>.
-
-Note that the `etcpak` executable in this package provides `build2` metadata.
+This is a `build2` package for the [`etcpak`](https://github.com/wolfpld/etcpak)
+executable. It is an Ericsson Texture Compression and Block Compression
+utility for texture assets.
 
 
 ## Usage
@@ -13,13 +12,13 @@ To start using `etcpak` in your project, add the following build-time
 appropriate:
 
 ```
-depends: * etcpak ^<VERSION>
+depends: * etcpak ^2.1.0
 ```
 
 Then import the executable in your `buildfile`:
 
 ```
-import! [metadata] <TARGET> = etcpak%exe{<TARGET>}
+import etcpak = etcpak%exe{etcpak}
 ```
 
 
@@ -28,18 +27,12 @@ import! [metadata] <TARGET> = etcpak%exe{<TARGET>}
 This package provides the following importable targets:
 
 ```
-exe{<TARGET>}
+exe{etcpak}
 ```
 
-<DESCRIPTION-OF-IMPORTABLE-TARGETS>
+The command-line tool for encoding and decoding ETC and BC textures from PNG.
 
 
 ## Configuration variables
 
-This package provides the following configuration variables:
-
-```
-[bool] config.etcpak.<VARIABLE> ?= false
-```
-
-<DESCRIPTION-OF-CONFIG-VARIABLES>
+This package has no configuration variables.

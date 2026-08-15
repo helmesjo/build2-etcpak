@@ -1,7 +1,8 @@
-# libetcpak - Etcpak 2
+# libetcpak - ETC and BC texture codec library
 
-This is a `build2` package for the [`<UPSTREAM-NAME>`](https://<UPSTREAM-URL>)
-C++ library. It provides <SUMMARY-OF-FUNCTIONALITY>.
+This is a `build2` package for the [`etcpak`](https://github.com/wolfpld/etcpak)
+C++ library. It provides Ericsson Texture Compression and Block Compression
+encode and decode for texture assets.
 
 
 ## Usage
@@ -10,13 +11,13 @@ To start using `libetcpak` in your project, add the following `depends`
 value to your `manifest`, adjusting the version constraint as appropriate:
 
 ```
-depends: libetcpak ^<VERSION>
+depends: libetcpak ^2.1.0
 ```
 
 Then import the library in your `buildfile`:
 
 ```
-import libs = libetcpak%lib{<TARGET>}
+import libs = libetcpak%lib{etcpak}
 ```
 
 
@@ -25,18 +26,13 @@ import libs = libetcpak%lib{<TARGET>}
 This package provides the following importable targets:
 
 ```
-lib{<TARGET>}
+lib{etcpak}
 ```
 
-<DESCRIPTION-OF-IMPORTABLE-TARGETS>
+Consumers include `<etcpak/ProcessRGB.hpp>`, `<etcpak/ProcessDxtc.hpp>`,
+`<etcpak/Decode.hpp>`, and `<etcpak/TextureHeader.hpp>`.
 
 
 ## Configuration variables
 
-This package provides the following configuration variables:
-
-```
-[bool] config.libetcpak.<VARIABLE> ?= false
-```
-
-<DESCRIPTION-OF-CONFIG-VARIABLES>
+This package has no configuration variables.
