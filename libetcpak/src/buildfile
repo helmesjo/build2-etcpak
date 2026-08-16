@@ -14,7 +14,7 @@ lib{etcpak}: libul{etcpak}: $pub/{$pub_hdrs}
 
 # Private headers and sources as well as dependencies.
 #
-libul{etcpak}: {hxx ixx txx cxx}{**} $impl_libs $intf_libs
+libul{etcpak}: {hxx h ixx txx cxx c}{**} $impl_libs $intf_libs
 
 libs{etcpak}: def{etcpak}: include = ($cxx.target.system == 'win32-msvc')
 def{etcpak}: libul{etcpak}
@@ -63,4 +63,4 @@ else
 
 # Don't install private headers.
 #
-{hxx ixx txx}{*}: install = false
+{hxx h ixx txx}{*}: install = false

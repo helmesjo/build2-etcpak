@@ -1,0 +1,19 @@
+--- TextureHeader.hpp.orig	2026-08-15 20:44:56
++++ TextureHeader.hpp	2026-08-16 22:29:57
+@@ -1,7 +1,6 @@
+ #ifndef __TEXTUREHEADER_HPP__
+ #define __TEXTUREHEADER_HPP__
+ 
+-#include "ForceInline.hpp"
+ #include <stdint.h>
+ #include <stddef.h>
+ 
+@@ -20,5 +19,5 @@
+ };
+ 
+ // Public interface for processing header
+-etcpak_no_inline void ProcessHeader(uint8_t* data, CodecType& type, int32_t& width, int32_t& height, size_t& dataOffset);
+-#endif
+\ No newline at end of file
++void ProcessHeader(uint8_t* data, CodecType& type, int32_t& width, int32_t& height, size_t& dataOffset);
++#endif
