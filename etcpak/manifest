@@ -4,7 +4,8 @@ version: 2.1.0-a.0.z
 language: c++
 project: etcpak
 summary: ETC and BC texture compression utility
-license: BSD-3-Clause, MIT ; The bundled bc7enc and bcdec sources are MIT or Unlicense.
+license: BSD-3-Clause AND MIT       ; bc7enc/bcdec bundled under MIT
+license: BSD-3-Clause AND Unlicense ; bc7enc/bcdec bundled under Unlicense
 description-file: README.md
 package-description-file: PACKAGE-README.md
 url: https://github.com/wolfpld/etcpak
