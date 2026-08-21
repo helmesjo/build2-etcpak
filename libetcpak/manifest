@@ -14,3 +14,4 @@ package-url: https://github.com/build2-packaging/etcpak
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+build-exclude: *-msvc_14** ; No C++20 <bit> (needs VS2019 16.4+).
