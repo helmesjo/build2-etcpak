@@ -41,6 +41,9 @@ if ($cxx.target.class == 'windows')
 if ($cxx.target.system == 'mingw32')
   cxx.loptions += -Wl,--export-all-symbols
 
+if ($cxx.target.system != 'win32-msvc')
+  cxx.coptions += -Wno-logical-not-parentheses
+
 # Export options.
 #
 lib{etcpak}:
