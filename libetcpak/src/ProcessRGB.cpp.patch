@@ -1,0 +1,30 @@
+--- ProcessRGB.cpp.orig	2026-08-15 20:44:56
++++ ProcessRGB.cpp	2026-08-26 15:07:09
+@@ -2431,7 +2431,7 @@
+     }
+ 
+     uint32_t bestErr = MaxError;
+-    uint32_t bestPixIndices;
++    uint32_t bestPixIndices = 0;
+     uint8_t bestDist = 10;
+     uint8_t colorsRGB444[2][3];
+     compressColor( mid_rgb, colorsRGB444, tMode );
+@@ -3192,6 +3192,7 @@
+         return 4;
+     case 14:
+     case 15:
++    default:
+         return 5;
+     }
+ }
+@@ -3798,8 +3799,8 @@
+ 
+     uint8_t buf[16][16];
+     int err = std::numeric_limits<int>::max();
+-    int sel;
+-    int selmul;
++    int sel = 0;
++    int selmul = 0;
+     for( int r=0; r<16; r++ )
+     {
+         int mul = ( ( srcRange * g_alphaRange[r] ) >> 16 ) + 1;
