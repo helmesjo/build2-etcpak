@@ -41,8 +41,23 @@ if ($cxx.target.class == 'windows')
 if ($cxx.target.system == 'mingw32')
   cxx.loptions += -Wl,--export-all-symbols
 
+# Silence warnings from vendored bc7enc/bcdec/ProcessRGB/ProcessDxtc code
+# that we don't patch (see upstream). Each was checked to be benign at
+# its actual call sites, not blanket-suppressed on the warning name alone.
+# -Wno-return-type is deliberately not included here: unlike the others,
+# it flags a real bug class (a non-void function that can fall through
+# without returning), so the one instance we found (GetMulSel() in
+# ProcessRGB.cpp) was patched instead of silenced. See ProcessRGB.cpp.patch.
+#
 if ($cxx.target.system != 'win32-msvc')
-  cxx.coptions += -Wno-logical-not-parentheses
+  cxx.coptions += -Wno-logical-not-parentheses \
+                  -Wno-sign-compare           \
+                  -Wno-format-overflow        \
+                  -Wno-unused-function        \
+                  -Wno-unused-variable        \
+                  -Wno-unused-const-variable  \
+                  -Wno-unused-lambda-capture  \
+                  -Wno-macro-redefined
 
 # Export options.
 #
