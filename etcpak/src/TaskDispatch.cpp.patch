@@ -1,0 +1,13 @@
+--- TaskDispatch.cpp.orig	2026-08-15 20:44:56
++++ TaskDispatch.cpp	2026-08-26 10:55:14
+@@ -20,8 +20,8 @@
+     m_workers.reserve( workers );
+     for( size_t i=0; i<workers; i++ )
+     {
+-        char tmp[16];
+-        sprintf( tmp, "Worker %zu", i );
++        char tmp[32];
++        snprintf( tmp, sizeof( tmp ), "Worker %zu", i );
+ #ifdef __APPLE__
+         auto worker = std::thread( [this, tmp]{
+             pthread_setname_np( tmp );
