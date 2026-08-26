@@ -19,3 +19,15 @@ if ($cxx.target.class != 'windows')
 
 if ($cxx.target.class == 'windows')
   cxx.poptions += -DNOMINMAX -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_WARNINGS
+
+# BitmapDownsampled.cpp captures more than it uses in a couple of lambdas;
+# checked benign (the unused capture is inert, values come from members).
+#
+if ($cxx.target.system != 'win32-msvc')
+  cxx.coptions += -Wno-unused-lambda-capture
+
+# BlockData.cpp calls the POSIX fileno() name, which MSVC's CRT flags as
+# non-conformant in favor of _fileno(). Same function either way.
+#
+if ($cxx.target.system == 'win32-msvc')
+  cxx.coptions += /wd4996
