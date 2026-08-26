@@ -1,0 +1,11 @@
+--- bc7enc.cpp.orig	2026-08-15 20:44:56
++++ bc7enc.cpp	2026-08-26 16:06:34
+@@ -2203,7 +2203,7 @@
+ 			return 0;
+ 	}
+ 	
+-	if (pComp_params->m_uber_level > 0)
++	if (pComp_params->m_uber_level > 0 && pParams->m_num_pixels <= 16)
+ 	{
+ 		// In uber level 1, try varying the selectors a little, somewhat like cluster fit would. First try incrementing the minimum selectors,
+ 		// then try decrementing the selectrors, then try both.

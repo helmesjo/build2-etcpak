@@ -52,6 +52,12 @@ if ($cxx.target.system == 'mingw32')
 # it flags a real bug class (a non-void function that can fall through
 # without returning), so the one instance we found (GetMulSel() in
 # ProcessRGB.cpp) was patched instead of silenced. See ProcessRGB.cpp.patch.
+# -Wno-stringop-overflow is left out for the same reason. GCC 14 -O3 on
+# aarch64 flags selectors_temp1[i] in bc7enc.cpp's uber-level loop as a
+# write past the end of a 16-byte array, because it cannot prove
+# m_num_pixels <= 16. BC7 cells are a 4x4 block or a partition subset of
+# one, so the bound always holds. The uber-level guard now includes it
+# so the compiler can see it. See bc7enc.cpp.patch.
 #
 if ($cxx.class != 'msvc')
   cxx.coptions += -Wno-logical-not-parentheses \
