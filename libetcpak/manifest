@@ -1,6 +1,6 @@
 : 1
 name: libetcpak
-version: 2.1.0-a.0.z
+version: 2.1.0
 language: c++
 project: etcpak
 summary: ETC and BC texture codec C++ library
