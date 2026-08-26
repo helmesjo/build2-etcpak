@@ -1,0 +1,14 @@
+--- BlockData.cpp.orig	2026-08-15 20:44:56
++++ BlockData.cpp	2026-08-26 10:51:47
+@@ -171,7 +171,11 @@
+ {
+     *f = fopen( fn, "wb+" );
+     assert( *f );
++#ifdef _WIN32
++    _fseeki64( *f, (long long)( len - 1 ), SEEK_SET );
++#else
+     fseek( *f, len - 1, SEEK_SET );
++#endif
+     const char zero = 0;
+     fwrite( &zero, 1, 1, *f );
+     fseek( *f, 0, SEEK_SET );
