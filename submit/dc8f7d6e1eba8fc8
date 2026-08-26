@@ -1,0 +1,8 @@
+: 1
+name: etcpak
+version: 2.1.0
+language: c++
+project: etcpak
+summary: ETC and BC texture compression utility
+license: BSD-3-Clause AND MIT; bc7enc/bcdec bundled under MIT
+license: BSD-3-Clause AND Unlicense; bc7enc/bcdec bundled under Unlicense
