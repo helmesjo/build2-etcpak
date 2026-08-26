@@ -1,0 +1,19 @@
+--- mmap.cpp.orig	2026-08-15 20:44:56
++++ mmap.cpp	2026-08-26 02:16:07
+@@ -12,14 +12,14 @@
+     switch( prot )
+     {
+     case PROT_READ:
+-        if( hnd = CreateFileMapping( HANDLE( _get_osfhandle( fd ) ), nullptr, PAGE_READONLY, 0, DWORD( length ), nullptr ) )
++        if( ( hnd = CreateFileMapping( HANDLE( _get_osfhandle( fd ) ), nullptr, PAGE_READONLY, 0, DWORD( length ), nullptr ) ) )
+         {
+             map = MapViewOfFile( hnd, FILE_MAP_READ, 0, 0, length );
+             CloseHandle( hnd );
+         }
+         break;
+     case PROT_WRITE:
+-        if( hnd = CreateFileMapping( HANDLE( _get_osfhandle( fd ) ), nullptr, PAGE_READWRITE, 0, DWORD( length ), nullptr ) )
++        if( ( hnd = CreateFileMapping( HANDLE( _get_osfhandle( fd ) ), nullptr, PAGE_READWRITE, 0, DWORD( length ), nullptr ) ) )
+         {
+             map = MapViewOfFile( hnd, FILE_MAP_WRITE, 0, 0, length );
+             CloseHandle( hnd );
