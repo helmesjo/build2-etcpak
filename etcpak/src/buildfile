@@ -14,9 +14,6 @@ cxx.poptions =+ "-I$out_pfx" "-I$src_pfx"
 if ($cxx.target.system != 'win32-msvc')
   cxx.libs += -pthread
 
-if ($cxx.target.class != 'windows')
-  cxx.libs += -lm
-
 if ($cxx.target.class == 'windows')
   cxx.poptions += -DNOMINMAX -DWIN32_LEAN_AND_MEAN -D_CRT_SECURE_NO_WARNINGS
 

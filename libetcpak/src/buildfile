@@ -97,6 +97,9 @@ if ($cxx.id.type == 'clang')
 if ($cxx.class == 'msvc')
   cxx.coptions += /wd4244
 
+if ($cxx.target.class != 'windows')
+  cxx.libs += -lm
+
 # Export options.
 #
 lib{etcpak}:
@@ -106,7 +109,7 @@ lib{etcpak}:
 }
 
 if ($cxx.target.class != 'windows')
-  lib{etcpak}: cxx.libs += -lm
+  lib{etcpak}: cxx.export.libs += -lm
 
 # For pre-releases use the complete version to make sure they cannot
 # be used in place of another pre-release or the final version. See
