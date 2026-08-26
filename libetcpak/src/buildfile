@@ -44,20 +44,52 @@ if ($cxx.target.system == 'mingw32')
 # Silence warnings from vendored bc7enc/bcdec/ProcessRGB/ProcessDxtc code
 # that we don't patch (see upstream). Each was checked to be benign at
 # its actual call sites, not blanket-suppressed on the warning name alone.
+# ProcessDxtc.cpp's and ProcessRGB.cpp's block-loop counters are compared
+# against unsigned bounds derived from image-size computations that are
+# never negative, same rationale as the etcpak CLI's own sign-compare
+# sites (see etcpak/src/buildfile).
 # -Wno-return-type is deliberately not included here: unlike the others,
 # it flags a real bug class (a non-void function that can fall through
 # without returning), so the one instance we found (GetMulSel() in
 # ProcessRGB.cpp) was patched instead of silenced. See ProcessRGB.cpp.patch.
 #
-if ($cxx.target.system != 'win32-msvc')
+if ($cxx.class != 'msvc')
   cxx.coptions += -Wno-logical-not-parentheses \
                   -Wno-sign-compare           \
-                  -Wno-format-overflow        \
                   -Wno-unused-function        \
-                  -Wno-unused-variable        \
-                  -Wno-unused-const-variable  \
-                  -Wno-unused-lambda-capture  \
-                  -Wno-macro-redefined
+                  -Wno-unused-const-variable
+
+# GCC has no -Wlogical-not-parentheses: it reports the same stuff59bits()/
+# stuff58bits() sites (ProcessRGB.cpp) under the umbrella -Wparentheses
+# instead, so the flag above is a silent no-op there and the warning
+# still leaks through. Use the umbrella flag on GCC specifically rather
+# than widen it for clang too, where the narrow flag already works.
+#
+if ($cxx.id == 'gcc')
+  cxx.coptions += -Wno-parentheses
+
+# -Wmacro-redefined (the '_bswap64' sites in Decode.cpp/bc7enc.cpp/
+# ProcessRGB.cpp) is clang-only naming: GCC never recognizes -Wno-macro-
+# redefined at all (its own redefined-macro diagnostic is unconditional,
+# only -w turns it off), and passing an unrecognized -Wno-* to GCC prints
+# a "may have been intended to silence earlier diagnostics" note the
+# moment anything else in the file warns. Keep it clang-only. Match on
+# id.type, not id: Apple's clang reports cxx.id as 'clang-apple', so
+# id == 'clang' misses it even though it's the same flag dialect.
+#
+if ($cxx.id.type == 'clang')
+  cxx.coptions += -Wno-macro-redefined
+
+# Decode.cpp's DecodeT/DecodeTAlpha/DecodeH/DecodeHAlpha/DecodePlanar all
+# pull small bit-fields out of a uint64_t block via shift-and-mask, so
+# 'auto' deduces uint64_t locals that are always well within [0,319] in
+# practice (masked to a handful of bits, optionally +/- a table entry
+# capped at 64), then hands them to clampu8()/expand6()/expand7(), which
+# take int32_t/uint32_t. MSVC is the only compiler that flags the
+# narrowing (C4244); gcc/clang don't warn on this pattern at all.
+#
+if ($cxx.class == 'msvc')
+  cxx.coptions += /wd4244
 
 # Export options.
 #
